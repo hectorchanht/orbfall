@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- 玉降 JADEFALL app icon master — carved-jade 平安扣 (master motif, geometry
+       after src/lib/Ornament.svelte 'buckle') with ONE gold kintsugi seam,
+       on a deep basalt rounded-square plaque. Bold ring, no text: must read
+       at 48px. Authored 2026-11-29 (Hector: app logo需要被更新). -->
+  <defs>
+    <linearGradient id="basalt" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#241b10"/>
+      <stop offset="0.55" stop-color="#171008"/>
+      <stop offset="1" stop-color="#0a0603"/>
+    </linearGradient>
+    <linearGradient id="jade" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7cc793"/>
+      <stop offset="0.38" stop-color="#3f9e63"/>
+      <stop offset="0.72" stop-color="#22714c"/>
+      <stop offset="1" stop-color="#174f33"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.38" cy="0.34" r="0.75">
+      <stop offset="0" stop-color="#a8e6bb" stop-opacity="0.5"/>
+      <stop offset="0.55" stop-color="#a8e6bb" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#a8e6bb" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f2cd6e"/>
+      <stop offset="0.55" stop-color="#d9a83f"/>
+      <stop offset="1" stop-color="#b8860b"/>
+    </linearGradient>
+    <clipPath id="ringclip">
+      <path fill-rule="evenodd" d="M 256 60 a 196 196 0 1 0 0.001 0 Z M 256 152 a 104 104 0 1 1 -0.001 0 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- basalt plaque -->
+  <rect x="4" y="4" width="504" height="504" rx="112" fill="url(#basalt)"/>
+  <rect x="4" y="4" width="504" height="504" rx="112" fill="none" stroke="#54401f" stroke-width="3"/>
+
+  <!-- the jade ring: outer r=196, inner r=104 (stroke r=150, width 92) -->
+  <circle cx="256" cy="256" r="150" fill="none" stroke="url(#jade)" stroke-width="92"/>
+  <!-- inner glow + carved sheen -->
+  <circle cx="256" cy="256" r="150" fill="none" stroke="url(#glow)" stroke-width="92"/>
+  <!-- 沁色 veining: soft mineral veins riding inside the ring band -->
+  <g clip-path="url(#ringclip)" fill="none" stroke-linecap="round">
+    <path d="M 96 330 C 130 300 138 262 128 214" stroke="#0f3d24" stroke-width="17" opacity="0.35"/>
+    <path d="M 330 96 C 356 138 362 176 352 224" stroke="#8fd0a2" stroke-width="13" opacity="0.3"/>
+    <path d="M 176 396 C 226 416 286 414 330 388" stroke="#0f3d24" stroke-width="15" opacity="0.3"/>
+  </g>
+  <!-- edge definition: outer + inner rims catch the light -->
+  <circle cx="256" cy="256" r="196" fill="none" stroke="#9adbb0" stroke-width="4" opacity="0.5"/>
+  <circle cx="256" cy="256" r="104" fill="none" stroke="#d9a83f" stroke-width="4" opacity="0.55"/>
+  <circle cx="256" cy="256" r="102" fill="none" stroke="#000000" stroke-width="3" opacity="0.35"/>
+  <!-- top-left key-light sheen (clipped to the ring band) -->
+  <g clip-path="url(#ringclip)">
+    <ellipse cx="176" cy="128" rx="120" ry="52" fill="#ffffff" opacity="0.10" transform="rotate(-24 176 128)"/>
+  </g>
+
+  <!-- ONE gold kintsugi seam mending the ring, upper right (after the
+       Ornament buckle seam: 35,12 -> 30,18 -> 36,23 in the 48-box).
+       The path overshoots the band on both sides and is clipped to the
+       ring, so the gold reads as a mend IN the jade, never a badge on it. -->
+  <g clip-path="url(#ringclip)" fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M 430 60 L 380 140 L 430 195 L 385 275" stroke="#6e5410" stroke-width="23" opacity="0.45"/>
+    <path d="M 430 60 L 380 140 L 430 195 L 385 275" stroke="url(#gold)" stroke-width="15"/>
+  </g>
+</svg>
