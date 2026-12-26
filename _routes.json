@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "include": [
+    "/*"
+  ],
+  "exclude": [
+    "/",
+    "/404",
+    "/assets/*",
+    "/favicon.ico",
+    "/fonts/*",
+    "/icons/*",
+    "/manifest.webmanifest",
+    "/og.png",
+    "/sw.js"
+  ]
+}
