@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Maskable variant of the 玉降 icon: basalt fills the WHOLE canvas and the
+       buckle art sits inside the ~80% safe zone, so any launcher mask shape
+       (circle / squircle / teardrop) crops background only. -->
+  <defs>
+    <linearGradient id="basalt" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#241b10"/>
+      <stop offset="0.55" stop-color="#171008"/>
+      <stop offset="1" stop-color="#0a0603"/>
+    </linearGradient>
+    <linearGradient id="jade" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7cc793"/>
+      <stop offset="0.38" stop-color="#3f9e63"/>
+      <stop offset="0.72" stop-color="#22714c"/>
+      <stop offset="1" stop-color="#174f33"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.38" cy="0.34" r="0.75">
+      <stop offset="0" stop-color="#a8e6bb" stop-opacity="0.5"/>
+      <stop offset="0.55" stop-color="#a8e6bb" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#a8e6bb" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f2cd6e"/>
+      <stop offset="0.55" stop-color="#d9a83f"/>
+      <stop offset="1" stop-color="#b8860b"/>
+    </linearGradient>
+    <clipPath id="ringclip">
+      <path fill-rule="evenodd" d="M 256 103.2 a 152.8 152.8 0 1 0 0.001 0 Z M 256 174.9 a 81.1 81.1 0 1 1 -0.001 0 Z"/>
+    </clipPath>
+  </defs>
+
+  <rect x="0" y="0" width="512" height="512" fill="url(#basalt)"/>
+
+  <!-- buckle art scaled to 78% about the centre (150 -> 117, width 92 -> 71.8) -->
+  <circle cx="256" cy="256" r="117" fill="none" stroke="url(#jade)" stroke-width="71.8"/>
+  <circle cx="256" cy="256" r="117" fill="none" stroke="url(#glow)" stroke-width="71.8"/>
+  <g clip-path="url(#ringclip)" fill="none" stroke-linecap="round">
+    <path d="M 131.2 313.7 C 157.7 290.3 163.9 260.7 156.1 223.2" stroke="#0f3d24" stroke-width="13.3" opacity="0.35"/>
+    <path d="M 313.7 131.2 C 334 164 338.7 193.7 331 231.2" stroke="#8fd0a2" stroke-width="10.1" opacity="0.3"/>
+    <path d="M 193.7 365.3 C 232.7 380.9 279.5 379.3 313.7 359" stroke="#0f3d24" stroke-width="11.7" opacity="0.3"/>
+  </g>
+  <circle cx="256" cy="256" r="152.8" fill="none" stroke="#9adbb0" stroke-width="3.1" opacity="0.5"/>
+  <circle cx="256" cy="256" r="81.1" fill="none" stroke="#d9a83f" stroke-width="3.1" opacity="0.55"/>
+  <circle cx="256" cy="256" r="79.5" fill="none" stroke="#000000" stroke-width="2.3" opacity="0.35"/>
+  <g clip-path="url(#ringclip)">
+    <ellipse cx="193.6" cy="156.2" rx="93.6" ry="40.6" fill="#ffffff" opacity="0.10" transform="rotate(-24 193.6 156.2)"/>
+  </g>
+
+  <g clip-path="url(#ringclip)" fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M 391.7 103.1 L 352.7 165.5 L 391.7 208.4 L 356.6 270.8" stroke="#6e5410" stroke-width="17.9" opacity="0.45"/>
+    <path d="M 391.7 103.1 L 352.7 165.5 L 391.7 208.4 L 356.6 270.8" stroke="url(#gold)" stroke-width="11.7"/>
+  </g>
+</svg>

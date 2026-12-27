@@ -1,5 +1,5 @@
 // OF offline shell — runtime cache for same-origin GETs, navigation fallback to cached index.
-const CACHE = 'orbfall-v3';
+const CACHE = 'orbfall-v4';
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll([
     '/', '/index.html', '/manifest.webmanifest',
