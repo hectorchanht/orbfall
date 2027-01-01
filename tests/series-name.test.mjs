@@ -3,20 +3,12 @@
 // If this fails, fix the text (here and in the source repo), not the test. Run: node --test tests/*.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { meta, read, readHtml } from './helpers/site.mjs';
 
-const read = (file) => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
 const NAME = 'JadeFall 系列旗艦 — 連珠 Orbfall';
 
-const html = read('index.html').replace(/<!--[\s\S]*?-->/g, '');
+const html = readHtml('index.html');
 const manifest = JSON.parse(read('manifest.webmanifest'));
-
-/** Every content value of the <meta> tags whose property/name is `key`, in any attribute order. */
-const meta = (key) =>
-  [...html.matchAll(/<meta\b[^>]*>/gi)]
-    .map(([tag]) => Object.fromEntries([...tag.matchAll(/([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g)].map((m) => [m[1].toLowerCase(), m[2] ?? m[3]])))
-    .filter((a) => (a.property ?? a.name) === key)
-    .map((a) => a.content);
 
 test('page title is the series name, then the game name', () => {
   const titles = [...html.matchAll(/<title\b[^>]*>([\s\S]*?)<\/title>/gi)].map((m) => m[1].trim());
@@ -24,7 +16,7 @@ test('page title is the series name, then the game name', () => {
 });
 
 for (const key of ['og:title', 'twitter:title']) {
-  test(`${key} is the series name, then the game name`, () => assert.deepEqual(meta(key), [NAME]));
+  test(`${key} is the series name, then the game name`, () => assert.deepEqual(meta(html, key), [NAME]));
 }
 
 test('manifest name is the series name, then the game name', () => assert.equal(manifest.name, NAME));
