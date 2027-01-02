@@ -14,3 +14,7 @@ Evidence: `git log 7f9c536`; in `jadefall`: `git branch -r --contains a11452c`, 
 ## Suggested fix
 
 Decide whether Orbfall ships from `jadefall` main or its own branch, merge or tag accordingly, and store the source commit in a file here.
+
+## Done 2027-01-02
+
+Jadefall has an orbfall build target (`scripts/orbfall.mjs`, jadefall 6c272bd); this build is its first export, from jadefall `main`.

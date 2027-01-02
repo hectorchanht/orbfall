@@ -14,3 +14,7 @@ Evidence: `sw.js:1`, `sw.js:4-8`; live `/index.html` answers 308 (checked 2026-1
 ## Suggested fix
 
 Use `/` as the cached shell and precache the hashed bundles from the build. Test: one online visit, then offline.
+
+## 2027-01-02
+
+Cause A (the kept redirect of /index.html) is fixed in jadefall 46c5a39. Cause B is open.

@@ -14,3 +14,7 @@ Evidence: `assets/index-CroCHFtk.js`, `assets/index-C48vVCcC.js`, `assets/index-
 ## Suggested fix
 
 Set a keep rule, for example current plus previous, and apply it at publish time. Git history keeps the rest. Fix the old-save todo first: the oldest bundle documents the old format.
+
+## Done 2027-01-02
+
+Jadefall has an orbfall build target (`scripts/orbfall.mjs`, jadefall 6c272bd); this build is its first export, from jadefall `main`.

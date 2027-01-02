@@ -14,3 +14,7 @@ Evidence: `README.md:9-11`, `README.en.md:9-11`; `ls` of both paths fails; `agen
 ## Suggested fix
 
 State the machine, the source repo and branch, the kept edits, `node dawn-publish.mjs sync .`, and `node --test tests/*.test.mjs`. Update both languages.
+
+## Done 2027-01-02
+
+Jadefall has an orbfall build target (`scripts/orbfall.mjs`, jadefall 6c272bd); this build is its first export, from jadefall `main`.

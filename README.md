@@ -6,11 +6,12 @@
 
 https://orbfall.dawnstudio.app/ 的線上網站檔案 — 本 repo 即 deploy 來源。
 
-**Pipeline（自 2026-11-30 起，G1）：** Cloudflare Pages 已透過 git 連接本 repo；每次 push 到 `main` 即自動 deploy。要發佈新 build：匯出 artifact，把檔案寫入本機 dist mirror，然後以下列指令 push
+**Pipeline：** Cloudflare Pages 已透過 git 連接本 repo；每次 push 到 `main` 即自動 deploy。遊戲由 `hectorchanht/jadefall` 之 `main` build 出，commit 記於 `source.json`。發佈新 build，於乾淨之 jadefall checkout 執行：
 
-    ~/workspace/venvs/deploy/bin/python ~/workspace/game-sites/gh-push-dist.py orbfall <dist-dir> "<message>"
+    npm run export:orbfall -- <本 repo checkout>
 
-切勿直接上傳到此 project（git 連接的 project 會拒絕 pages-deploy-dir.py）。
-Baseline commit = 2026-11-30 線上網站的 snapshot，逐 byte 相同。
+再於本 repo 跑 `node --test tests/*.test.mjs`，全綠才 push。與 JadeFall 不同之處（名稱、網址、analytics id、cache 名）全在 jadefall `scripts/orbfall.mjs`：於該處改，勿在此手改。Export 只留本次及上一個 build，更舊者見 git history。
 
-**Analytics：** 線上網站經 `dawn-analytics.js`（共用 module，逐 byte 相同，不用 cookie）送出匿名 fleet event。啟動行位於 `index.html` 末段；重新匯出會將其移除，補回之前 `tests/analytics.test.mjs` 會 fail。
+切勿 direct-upload 本 project（pages-deploy-dir.py 對 git-connected project 會被拒）。
+
+**Analytics：** 線上網站經 `dawn-analytics.js`（共用 module，逐 byte 相同，不用 cookie）送出匿名 fleet event。啟動行屬 export 一部分；缺少時 `tests/analytics.test.mjs` 會 fail。

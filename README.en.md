@@ -6,11 +6,12 @@
 
 Live site files for https://orbfall.dawnstudio.app/ — this repo is the deploy source.
 
-**Pipeline (since 2026-11-30, G1):** Cloudflare Pages is git-connected to this repo; every push to `main` auto-deploys. To ship a new build: export the artifact, write the files into the local dist mirror, then push with
+**Pipeline:** Cloudflare Pages is git-connected to this repo; every push to `main` auto-deploys. The game is built from `hectorchanht/jadefall` `main`; the commit is in `source.json`. To ship a new build, in a clean checkout of jadefall:
 
-    ~/workspace/venvs/deploy/bin/python ~/workspace/game-sites/gh-push-dist.py orbfall <dist-dir> "<message>"
+    npm run export:orbfall -- <checkout of this repo>
+
+then run `node --test tests/*.test.mjs` here and push when green. Everything that differs from JadeFall (names, addresses, analytics id, cache name) is in jadefall's `scripts/orbfall.mjs`: change it there, never by hand here. The export keeps this build and the one it replaces; git history has the older ones.
 
 Do NOT direct-upload this project (pages-deploy-dir.py is rejected on git-connected projects).
-Baseline commit = byte-identical snapshot of the live site on 2026-11-30.
 
-**Analytics:** the live host sends the anonymous fleet events through `dawn-analytics.js` (shared module, byte for byte, no cookies). The start line sits at the end of `index.html`; a fresh export drops it, and `tests/analytics.test.mjs` fails until it is back.
+**Analytics:** the live host sends the anonymous fleet events through `dawn-analytics.js` (shared module, byte for byte, no cookies). The start line is part of the export; `tests/analytics.test.mjs` fails without it.

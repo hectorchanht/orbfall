@@ -14,3 +14,7 @@ Evidence: `assets/index-CroCHFtk.js` (old keys), `assets/index-B3q_uz7s.js` (new
 ## Suggested fix
 
 In `jadefall`, read the old keys when no new save exists, decide the rule for players who have both, test with an `orbfall:save:v3` fixture, then ship a build here.
+
+## 2027-01-02
+
+The oldest bundles, which document the old format, left the tree with this export; read them in git at 72612b4:assets/. The fix belongs in jadefall `src/lib/save.ts`.

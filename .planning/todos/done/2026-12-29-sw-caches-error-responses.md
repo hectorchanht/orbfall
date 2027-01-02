@@ -14,3 +14,7 @@ Evidence: `sw.js:17` (checked) against `sw.js:20` (not checked); `.planning/audi
 ## Suggested fix
 
 Add the `res.ok` check to the asset branch in both copies of `sw.js` and bump `CACHE`.
+
+## Done 2027-01-02
+
+Jadefall has an orbfall build target (`scripts/orbfall.mjs`, jadefall 6c272bd); this build is its first export, from jadefall `main`.

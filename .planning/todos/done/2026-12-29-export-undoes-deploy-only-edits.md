@@ -14,3 +14,7 @@ Evidence: `sw.js:2,17`, `index.html:9-23`, `manifest.webmanifest:2-4`; `jadefall
 ## Suggested fix
 
 Give the source build an Orbfall target that writes these values, and move the `sw.js` fix there. Until then, add tests here for the `sw.js` check and the og URLs.
+
+## Done 2027-01-02
+
+Jadefall has an orbfall build target (`scripts/orbfall.mjs`, jadefall 6c272bd); this build is its first export, from jadefall `main`.

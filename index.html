@@ -14,14 +14,16 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="玉降 JADEFALL — the sky is leaking" />
-    <link rel="canonical" href="https://orbfall.dawnstudio.app/" />
     <meta property="og:url" content="https://orbfall.dawnstudio.app/" />
-    <meta property="og:site_name" content="Dawn Studio" />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Dawn Studio" />
+    <link rel="canonical" href="https://orbfall.dawnstudio.app/" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="JadeFall 系列旗艦 — 連珠 Orbfall" />
     <meta name="twitter:description" content="The sky is leaking. Drag the fallen jade, chain combos, stitch heaven shut." />
     <meta name="twitter:image" content="https://orbfall.dawnstudio.app/og.png" />
+    <meta name="twitter:image:alt" content="玉降 JADEFALL — the sky is leaking" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -29,23 +31,34 @@
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png" />
-    <link rel="icon" href="/favicon.ico" sizes="any" />
-    <script type="module" crossorigin src="/assets/index-7OcN1ij2.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-DWCPR0Qa.css">
   <script src="https://dawnstudio.app/lib/dawn-lang/v1/dawn-lang.js" data-langs="en"></script>
+  <script type="module" crossorigin src="/assets/index-CfRkXXlA.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-nA8eNGsI.css">
 </head>
   <body>
-    <div id="app"></div>
+    <!-- Static first-paint shell (GOAT blank-shell fix): real words before JS
+         boots, for crawlers, slow networks and no-JS. Inline styles only, so
+         it paints before the bundle/CSS arrive. src/main.ts removes
+         #boot-shell right after Svelte mounts; if boot fails, it stays. -->
+    <div id="app">
+      <main id="boot-shell" style="box-sizing:border-box;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:32px 24px;background:#0d0b09;color:#ece4d2;text-align:center;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">
+        <h1 style="margin:0;max-width:100%;font-size:clamp(32px,9vw,56px);line-height:1.15;overflow-wrap:break-word">玉降 JADEFALL — 連珠 Orbfall</h1>
+        <p style="margin:0;max-width:560px;font-size:17px;line-height:1.6">Dawn&rsquo;s mythology universe: the sky is leaking, and fallen jade rains over a world of gods, monsters and heroes. In 連珠 Orbfall, its flagship orb-matching battle RPG, drag the fallen jade, chain combos, and stitch heaven shut.</p>
+        <p style="margin:0;max-width:560px;font-size:15px;line-height:1.6;opacity:.85">天幕漏了，玉珠墜落人間——拖動玉珠連成三粒或以上，連鎖消除，縫返天幕。Drag the fallen jade to match three or more, chain combos, and stitch heaven shut.</p>
+        <p role="status" aria-live="polite" style="margin:0;font-size:14px;opacity:.75">Loading the Jadefall universe&hellip; 載入中</p>
+      </main>
+    </div>
+    <noscript>
+      <p style="margin:0;padding:16px 24px;background:#0d0b09;color:#ece4d2;text-align:center;font-family:system-ui,sans-serif">玉降 JADEFALL needs JavaScript to play. Please enable JavaScript, then reload this page.</p>
+    </noscript>
     <!-- GAME FOCUS LOCK: the one shared Dawn lock (dawn-studio lib/dawn-focus-lock/v1) -->
     <script src="https://dawnstudio.app/lib/dawn-focus-lock/v1/dawn-focus-lock.js"></script>
-    <!-- Pets and foes: the one shared Dawn Glyph Lib (dawn-studio lib/dawn-glyph/v1) -->
-    <script src="https://dawnstudio.app/lib/dawn-glyph/v1/dawn-glyph.js?v=1.17.0"></script>
-    <!-- Dawn Analytics: the shared fleet module, byte for byte (github.com/hectorchanht/dawn-analytics). Anonymous, no cookies. -->
+    <!-- Dawn Analytics: the shared fleet module, byte for byte (github.com/hectorchanht/dawn-analytics, v1.5.0). Anonymous, no cookies. -->
     <script src="/dawn-analytics.js"></script>
     <script>
-    // Only the live site reports: a preview or a local run must not count as a visit.
+    // Only on the live host, so a local run, a test or a preview is never counted.
     if (window.DA && location.hostname === 'orbfall.dawnstudio.app') DA.init({ game: 'orbfall', type: 'game', version: 'analytics-v1' });
     </script>
-  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b378318d057440a7a6bae24ecde52416"}'></script>
+    <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b378318d057440a7a6bae24ecde52416"}'></script>
   </body>
 </html>

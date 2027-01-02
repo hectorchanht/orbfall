@@ -98,14 +98,14 @@ test('a new worker deletes the caches of older versions and keeps its own', asyn
   assert.deepEqual([...sw.stores.keys()], own);
 });
 
-test('a failed file request is not cached', { todo: 'bug: 2026-12-29-sw-caches-error-responses.md' }, async () => {
+test('a failed file request is not cached', async () => {
   const sw = worker(() => reply('not found', { status: 404 }));
   await sw.get('/assets/a.js');
   sw.net.handler = online;
   assert.equal((await sw.get('/assets/a.js')).status, 200);
 });
 
-test('offline after install alone, the page opens (a redirected response is refused by browsers)', { todo: 'bug: 2026-12-29-sw-offline-after-one-visit.md, cause A' }, async () => {
+test('offline after install alone, the page opens (a redirected response is refused by browsers)', async () => {
   const sw = worker(online);
   await sw.lifecycle('install');
   sw.net.handler = offline;
