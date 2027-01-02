@@ -12,3 +12,5 @@ Live site files for https://orbfall.dawnstudio.app/ — this repo is the deploy 
 
 Do NOT direct-upload this project (pages-deploy-dir.py is rejected on git-connected projects).
 Baseline commit = byte-identical snapshot of the live site on 2026-11-30.
+
+**Analytics:** the live host sends the anonymous fleet events through `dawn-analytics.js` (shared module, byte for byte, no cookies). The start line sits at the end of `index.html`; a fresh export drops it, and `tests/analytics.test.mjs` fails until it is back.

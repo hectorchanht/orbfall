@@ -38,6 +38,12 @@
     <div id="app"></div>
     <!-- GAME FOCUS LOCK: the one shared Dawn lock (dawn-studio lib/dawn-focus-lock/v1) -->
     <script src="https://dawnstudio.app/lib/dawn-focus-lock/v1/dawn-focus-lock.js"></script>
+    <!-- Dawn Analytics: the shared fleet module, byte for byte (github.com/hectorchanht/dawn-analytics). Anonymous, no cookies. -->
+    <script src="/dawn-analytics.js"></script>
+    <script>
+    // Only the live site reports: a preview or a local run must not count as a visit.
+    if (window.DA && location.hostname === 'orbfall.dawnstudio.app') DA.init({ game: 'orbfall', type: 'game', version: 'analytics-v1' });
+    </script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b378318d057440a7a6bae24ecde52416"}'></script>
   </body>
 </html>

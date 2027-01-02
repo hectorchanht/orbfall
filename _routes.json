@@ -7,6 +7,7 @@
     "/",
     "/404",
     "/assets/*",
+    "/dawn-analytics.js",
     "/favicon.ico",
     "/fonts/*",
     "/icons/*",

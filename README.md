@@ -12,3 +12,5 @@ https://orbfall.dawnstudio.app/ 的線上網站檔案 — 本 repo 即 deploy �
 
 切勿直接上傳到此 project（git 連接的 project 會拒絕 pages-deploy-dir.py）。
 Baseline commit = 2026-11-30 線上網站的 snapshot，逐 byte 相同。
+
+**Analytics：** 線上網站經 `dawn-analytics.js`（共用 module，逐 byte 相同，不用 cookie）送出匿名 fleet event。啟動行位於 `index.html` 末段；重新匯出會將其移除，補回之前 `tests/analytics.test.mjs` 會 fail。
