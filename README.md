@@ -10,7 +10,7 @@ https://orbfall.dawnstudio.app/ 的線上網站檔案 — 本 repo 即 deploy �
 
     npm run export:orbfall -- <本 repo checkout>
 
-再於本 repo 跑 `node --test tests/*.test.mjs`，全綠才 push。與 JadeFall 不同之處（名稱、網址、analytics id、cache 名）全在 jadefall `scripts/orbfall.mjs`：於該處改，勿在此手改。Export 只留本次及上一個 build，更舊者見 git history。
+再於本 repo 跑 `node --test tests/*.test.mjs`，全綠才 push。與 JadeFall 不同之處（名稱、網址、analytics id、cache 名）全在 jadefall `scripts/orbfall.mjs`：於該處改，勿在此手改。Export 只留本次 build，舊者見 git history。
 
 切勿 direct-upload 本 project（pages-deploy-dir.py 對 git-connected project 會被拒）。
 

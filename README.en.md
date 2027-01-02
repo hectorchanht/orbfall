@@ -10,7 +10,7 @@ Live site files for https://orbfall.dawnstudio.app/ — this repo is the deploy 
 
     npm run export:orbfall -- <checkout of this repo>
 
-then run `node --test tests/*.test.mjs` here and push when green. Everything that differs from JadeFall (names, addresses, analytics id, cache name) is in jadefall's `scripts/orbfall.mjs`: change it there, never by hand here. The export keeps this build and the one it replaces; git history has the older ones.
+then run `node --test tests/*.test.mjs` here and push when green. Everything that differs from JadeFall (names, addresses, analytics id, cache name) is in jadefall's `scripts/orbfall.mjs`: change it there, never by hand here. The export keeps one build; git history has the older ones.
 
 Do NOT direct-upload this project (pages-deploy-dir.py is rejected on git-connected projects).
 
