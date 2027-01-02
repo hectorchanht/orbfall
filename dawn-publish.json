@@ -1,6 +1,6 @@
 {
   "host": "orbfall.dawnstudio.app",
   "functions": [],
-  "private": [],
+  "private": ["source.json"],
   "public": {}
 }
